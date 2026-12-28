@@ -1,32 +1,41 @@
 package src;
 
-public class Conta {
-    String titular;
-    private int saldo;
+import java.math.BigDecimal;
 
-    public Conta(String titular){
+public class Conta {
+    private String titular;
+    private double saldo;
+
+    public Conta(String titular) {
         this.titular = titular;
     }
 
-    int getSaldo() {
+    double getSaldo() {
         return saldo;   // "toma aqui o valor do saldo"
     }
 
-    void depositar(int valor){
-        if(valor <= 0){
+    boolean depositar(double valor) {
+        if (valor <= 0) {
             System.out.println("O valor deve ser maior que zero");
+            return false;
         } else {
             saldo = saldo + valor;
+            return true;
         }
     }
 
-    void sacar(int valor){
-        if (valor > saldo){
-            System.out.println("Saldo insuficiente");
-        } else if(valor < 0){
+    boolean sacar(double valor) {
+        if (valor <= 0) {
             System.out.println("O valor deve ser maior que zero");
+            return false;
+
+        } else if (valor > saldo) {
+            System.out.println("Saldo insuficiente");
+            return false;
+
         } else {
             saldo = saldo - valor;
+            return true;
         }
     }
 }
